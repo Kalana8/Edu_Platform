@@ -10,7 +10,7 @@ import { titleCase } from "@/lib/titleCase";
 export default async function MyLearningPage() {
   const user = await getSessionUser();
   if (!user || user.role !== "student") {
-    redirect("/");
+    redirect("/start");
   }
 
   const { courses } = await getStudentCourses(createAdminClient(), user.id);

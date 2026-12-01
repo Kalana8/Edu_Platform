@@ -56,7 +56,7 @@ export default function QuizPage() {
       });
 
       if (response.status === 401) {
-        router.replace("/");
+        router.replace("/start");
         return;
       }
 
@@ -108,7 +108,7 @@ export default function QuizPage() {
       const payload = await response.json();
 
       if (response.status === 401) {
-        router.replace("/");
+        router.replace("/start");
         return;
       }
 

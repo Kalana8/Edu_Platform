@@ -14,8 +14,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Education Platform",
-  description: "Education Platform for students and teachers",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: {
+    default: "EduMate | Read, Compete And Enjoy Learning",
+    template: "%s | EduMate",
+  },
+  description:
+    "EduMate helps students read, take AI-powered quizzes, earn credits and climb school rankings, all from their phone.",
+  openGraph: {
+    siteName: "EduMate",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

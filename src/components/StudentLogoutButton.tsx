@@ -20,7 +20,7 @@ export default function StudentLogoutButton() {
         throw new Error("Unable to log out. Please try again.");
       }
       clearUser();
-      router.replace("/");
+      router.replace("/start");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to log out. Please try again.");

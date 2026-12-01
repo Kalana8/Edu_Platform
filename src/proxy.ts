@@ -27,8 +27,9 @@ export async function proxy(request: NextRequest) {
 
   const loginPath = "/admin/login";
 
-  // Logged-in users landing on the root page go straight to their home
-  if (pathname === "/") {
+  // Logged-in users opening the app entry screen go straight to their home.
+  // "/" is the public marketing site and is shown to everyone.
+  if (pathname === "/start") {
     if (role === "student") {
       return NextResponse.redirect(new URL("/home", request.url));
     }

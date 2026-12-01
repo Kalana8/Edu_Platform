@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FormError, SecondaryLink, TextField } from "@/components/ui/form";
 
@@ -10,7 +10,9 @@ const MIN_QUERY = 2;
 
 export default function JoinSchool() {
   const router = useRouter();
-  const [query, setQuery] = useState("");
+  // Prefilled from "?q=" (the school search on the marketing homepage).
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("q")?.trim() ?? "");
   const [results, setResults] = useState<School[] | null>(null);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
@@ -124,7 +126,7 @@ export default function JoinSchool() {
         </div>
 
         <div className="mt-6 flex flex-col">
-          <SecondaryLink href="/">
+          <SecondaryLink href="/start">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m15 18-6-6 6-6" />
             </svg>

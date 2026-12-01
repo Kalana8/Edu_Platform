@@ -184,7 +184,7 @@ export default function CreateStudentIdClient({
               {error && <p className="text-sm font-bold tracking-wide text-red-300">{error}</p>}
 
               <div className="flex items-center justify-between pt-2">
-                <Link href="/" className="pl-4 text-sm text-white/80 hover:text-white">Cancel</Link>
+                <Link href="/start" className="pl-4 text-sm text-white/80 hover:text-white">Cancel</Link>
                 <PrimaryButton type="submit" disabled={loading || !email.trim() || !password} width="w-48">
                   {loading ? <><MobileSpinner className="h-4 w-4" />Creating…</> : "Create Account"}
                 </PrimaryButton>
@@ -221,7 +221,7 @@ export default function CreateStudentIdClient({
               {error && <p className="text-sm font-bold tracking-wide text-red-300">{error}</p>}
 
               <div className="flex items-center justify-between pt-2">
-                <Link href="/" className="pl-4 text-sm text-white/80 hover:text-white">Cancel</Link>
+                <Link href="/start" className="pl-4 text-sm text-white/80 hover:text-white">Cancel</Link>
                 <PrimaryButton type="submit" disabled={loading || !email.trim() || !password} width="w-40">
                   {loading ? <><MobileSpinner className="h-4 w-4" />Signing in…</> : "Sign In"}
                 </PrimaryButton>

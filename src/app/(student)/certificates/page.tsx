@@ -8,7 +8,7 @@ import { getSessionUser } from "@/lib/auth";
 export default async function CertificatesPage() {
   const user = await getSessionUser();
   if (!user || user.role !== "student") {
-    redirect("/");
+    redirect("/start");
   }
 
   return (

@@ -35,7 +35,7 @@ export default async function StudentHomeScreen() {
   const user = await getSessionUser();
 
   if (!user || user.role !== "student") {
-    redirect("/");
+    redirect("/start");
   }
 
   const supabase = createAdminClient();

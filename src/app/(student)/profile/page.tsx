@@ -96,7 +96,7 @@ export default function ProfilePage() {
         });
 
         if (response.status === 401) {
-          router.replace("/");
+          router.replace("/start");
           return;
         }
 

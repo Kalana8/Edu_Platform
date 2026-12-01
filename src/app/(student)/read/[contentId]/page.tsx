@@ -47,7 +47,7 @@ export default function ReadingPage() {
       ]);
 
       if (contentRes.status === 401 || progressRes.status === 401 || pagesRes.status === 401) {
-        router.replace("/");
+        router.replace("/start");
         return;
       }
 

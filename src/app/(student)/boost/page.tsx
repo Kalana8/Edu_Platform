@@ -52,7 +52,7 @@ export default function BoostPage() {
         });
 
         if (response.status === 401) {
-          router.replace("/");
+          router.replace("/start");
           return;
         }
 

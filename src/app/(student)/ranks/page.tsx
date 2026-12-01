@@ -45,7 +45,7 @@ export default function RanksPage() {
         const response = await fetch(`/api/ranks?type=${activeTab}`);
 
         if (response.status === 401) {
-          router.replace("/");
+          router.replace("/start");
           return;
         }
 
