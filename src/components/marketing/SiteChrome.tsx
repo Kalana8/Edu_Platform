@@ -110,11 +110,23 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:justify-between">
-          <p>
-            &copy; {year} {site.name}. All rights reserved.
-          </p>
-          <p>{site.tagline}</p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>
+              &copy; {year} {site.copyrightHolder}. All rights reserved.
+            </p>
+            <p>
+              {site.company} &middot; ABN {site.abn}
+            </p>
+          </div>
+          <nav aria-label="Legal" className="flex gap-5">
+            <Link href="/privacy" className="transition hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition hover:text-white">
+              Terms And Conditions
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>
