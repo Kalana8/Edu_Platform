@@ -3,10 +3,10 @@ import { site } from "@/lib/site";
 
 export function SectionIntro({ eyebrow, title, body }: { eyebrow: string; title: string; body?: string }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <div className="mx-auto max-w-4xl text-center">
       <p className="text-sm font-semibold uppercase tracking-wider text-brand">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{title}</h2>
-      {body && <p className="mt-5 text-lg leading-8 text-slate-600">{body}</p>}
+      <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">{title}</h2>
+      {body && <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-slate-600">{body}</p>}
     </div>
   );
 }

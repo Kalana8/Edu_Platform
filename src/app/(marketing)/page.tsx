@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Icon, { type IconName } from "@/components/Icon";
+import FeatureVisual, { type FeatureVisualName } from "@/components/marketing/FeatureVisuals";
 import HomeHero from "@/components/marketing/HomeHero";
 import { FinalCta, SectionIntro } from "@/components/marketing/Sections";
 import { ArrowRight, CtaLink } from "@/components/marketing/SiteChrome";
@@ -10,43 +11,36 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const features: { icon: IconName; title: string; body: string; tint: string; soon?: boolean }[] = [
+const features: { visual: FeatureVisualName; title: string; body: string }[] = [
   {
-    icon: "book",
+    visual: "read",
     title: "Read Anywhere",
     body: "Bite-sized lessons organised by category and level, picked up right where you left off on any phone or laptop.",
-    tint: "bg-blue-100 text-brand",
   },
   {
-    icon: "brain",
-    title: "AI-Powered Quizzes",
+    visual: "quiz",
+    title: "AI Powered Quizzes",
     body: "Finish a reading and get a fresh quiz generated from what you just read, so practice always matches the lesson.",
-    tint: "bg-violet-100 text-violet-700",
   },
   {
-    icon: "bolt",
+    visual: "credits",
     title: "Earn Credits",
     body: "Every quiz you pass earns credits. Spend them on boosts like double rewards or streak protection.",
-    tint: "bg-amber-100 text-amber-700",
   },
   {
-    icon: "trophy",
+    visual: "ranks",
     title: "Climb The Ranks",
     body: "See where you stand against classmates and other schools on live leaderboards that reward consistency.",
-    tint: "bg-rose-100 text-rose-700",
   },
   {
-    icon: "graduation",
+    visual: "certified",
     title: "Get Certified",
     body: "Complete a level to unlock a certificate you can keep, share and show off.",
-    tint: "bg-emerald-100 text-emerald-700",
-    soon: true,
   },
   {
-    icon: "school",
+    visual: "school",
     title: "Built Around Your School",
     body: "Students join their own school, so progress, rankings and community stay close to home.",
-    tint: "bg-slate-200 text-slate-700",
   },
 ];
 
@@ -59,7 +53,7 @@ const steps: { title: string; body: string }[] = [
 
 const explore: { icon: IconName; title: string; body: string }[] = [
   { icon: "globe", title: "Discover Subjects", body: "Browse engineering, computing, life sciences and more to find what excites you." },
-  { icon: "flask", title: "Hands-On Labs", body: "Interactive simulations and practical projects, like controlling a robotic arm." },
+  { icon: "flask", title: "Hands On Labs", body: "Interactive simulations and practical projects, like controlling a robotic arm." },
   { icon: "users", title: "Community", body: "Share what you are working on and appreciate other students' projects." },
   { icon: "file-text", title: "Resource Library", body: "Curated reading and videos, from EduMate originals to trusted external sources." },
 ];
@@ -104,20 +98,13 @@ export default function MarketingHome() {
             {features.map((f) => (
               <article
                 key={f.title}
-                className="rounded-3xl bg-slate-50 p-7 ring-1 ring-slate-200/70 transition hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(4,43,68,0.35)]"
+                className="group rounded-3xl bg-white p-2 ring-1 ring-slate-200/70 transition hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(4,43,68,0.35)]"
               >
-                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${f.tint}`}>
-                  <Icon name={f.icon} className="h-6 w-6" />
-                </span>
-                <h3 className="mt-5 flex items-center gap-2 text-lg font-semibold text-slate-900">
-                  {f.title}
-                  {f.soon && (
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-500 ring-1 ring-slate-200">
-                      Coming Soon
-                    </span>
-                  )}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{f.body}</p>
+                <FeatureVisual name={f.visual} />
+                <div className="px-5 pb-5 pt-5">
+                  <h3 className="text-lg font-semibold text-slate-900">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{f.body}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -208,7 +195,7 @@ export default function MarketingHome() {
               {[
                 { icon: "shield" as const, text: "Moderated content and community" },
                 { icon: "chart" as const, text: "Student progress and credits at a glance" },
-                { icon: "users" as const, text: "School and inter-school leaderboards" },
+                { icon: "users" as const, text: "School and inter school leaderboards" },
               ].map((i) => (
                 <li key={i.text} className="flex items-center gap-3 rounded-2xl bg-white p-4 text-sm font-medium text-slate-800">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-100 text-brand">

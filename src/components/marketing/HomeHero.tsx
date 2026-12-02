@@ -22,7 +22,7 @@ const avatars = [
 
 export default function HomeHero() {
   return (
-    <section className="relative -mt-16 overflow-hidden bg-linear-to-b from-[#3f93d1] via-brand to-blue-700 pt-16 text-white">
+    <section className="relative -mt-16 flex h-svh min-h-170 flex-col overflow-hidden bg-linear-to-b from-[#3f93d1] via-brand to-blue-700 pt-16 text-white">
       {/* Concentric rings behind the centre visual */}
       <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2" aria-hidden>
         <span className="absolute left-1/2 top-1/2 h-275 w-275 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/5" />
@@ -30,13 +30,8 @@ export default function HomeHero() {
         <span className="absolute left-1/2 top-1/2 h-140 w-140 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10" />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-5 pt-14 text-center md:pt-20">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">
-          <Icon name="graduation" className="h-4 w-4 text-brand" />
-          Built For School Students
-        </span>
-
-        <div className="relative mx-auto mt-7 max-w-4xl">
+      <div className="relative mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col px-5 pt-12 text-center md:pt-16">
+        <div className="relative mx-auto max-w-4xl">
           <Squiggle className="absolute -left-4 -top-6 hidden h-20 w-24 text-white/90 lg:block" />
           <h1 className="text-4xl font-semibold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
             Learn Anywhere, Anytime
@@ -87,7 +82,8 @@ export default function HomeHero() {
         <Sunburst className="absolute left-[10%] top-[62%] hidden h-16 w-16 text-[#ffd66b] md:block" />
 
         {/* Centre visual + floating cards */}
-        <div className="relative mx-auto mt-14 flex max-w-5xl justify-center">
+        {/* Fills the rest of the viewport; anything taller is cropped at the hero's bottom edge */}
+        <div className="relative mx-auto mt-10 flex min-h-0 w-full max-w-5xl flex-1 justify-center">
           {hasHeroImage ? (
             <Image
               src={HERO_IMAGE}
@@ -95,15 +91,15 @@ export default function HomeHero() {
               width={900}
               height={1100}
               priority
-              className="relative h-auto w-75 sm:w-95 md:w-105"
+              className="relative h-full w-auto self-end object-contain object-bottom"
             />
           ) : (
-            <div className="relative -mb-24 sm:-mb-32">
+            <div className="relative">
               <PhoneMockup />
             </div>
           )}
 
-          <div className="absolute bottom-10 left-0 hidden w-64 rounded-3xl bg-white p-5 text-left text-slate-900 shadow-[0_24px_48px_-20px_rgba(4,43,68,0.55)] lg:block">
+          <div className="absolute bottom-8 left-0 hidden w-64 rounded-3xl bg-white p-5 text-left text-slate-900 shadow-[0_24px_48px_-20px_rgba(4,43,68,0.55)] lg:block">
             <p className="text-4xl font-semibold tracking-tight">+5</p>
             <div className="mt-2 flex gap-1 text-amber-400">
               {Array.from({ length: 5 }, (_, i) => (
@@ -113,7 +109,7 @@ export default function HomeHero() {
             <p className="mt-3 text-sm leading-6 text-slate-600">Credits for every correct quiz answer you give.</p>
           </div>
 
-          <div className="absolute right-0 top-16 hidden w-72 rounded-3xl bg-white p-5 text-left text-slate-900 shadow-[0_24px_48px_-20px_rgba(4,43,68,0.55)] lg:block">
+          <div className="absolute right-0 top-4 hidden w-72 rounded-3xl bg-white p-5 text-left text-slate-900 shadow-[0_24px_48px_-20px_rgba(4,43,68,0.55)] lg:block">
             <div className="flex -space-x-2.5">
               {avatars.map((a) => (
                 <span key={a.initial} className={`flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold ring-2 ring-white ${a.bg}`}>
